@@ -4,6 +4,11 @@ use App\Models\PracticeSet;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
+Route::get('/.well-known/passkey-endpoints', fn () => response()->json([
+    'enroll' => route('settings.passkeys'),
+    'manage' => route('settings.passkeys'),
+]))->name('well-known.passkeys');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/', function () {
         return view('welcome');
@@ -20,6 +25,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Volt::route('/settings/profile', 'settings.profile')->name('settings.profile');
     Volt::route('/settings/password', 'settings.password')->name('settings.password');
+    Volt::route('/settings/passkeys', 'settings.passkeys')->name('settings.passkeys');
     Volt::route('/settings/appearance', 'settings.appearance')->name('settings.appearance');
 });
 

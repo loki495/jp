@@ -43,7 +43,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function configureUrl(): void
     {
-        if (! $this->app->isLocal()) {
+        if (! $this->app->runningUnitTests()) {
             URL::forceScheme('https');
         }
     }
